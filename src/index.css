@@ -9,93 +9,96 @@
 }
 
 /* =========================================================================
-   1. WARM GOLDEN HOUR PALETTE (DAY MODE)
+   STRICT 5-COLOR PALETTE SYSTEM:
+   1. App Background Neutral: Light #f7f4ed | Dark #0f172a
+   2. Card / Surface Neutral: Light #ffffff | Dark #1e293b
+   3. Primary High-Contrast Text: Light #1a130e | Dark #f8fafc (Sub: #524338 | #94a3b8)
+   4. Primary Sunset Brand Accent: #c25e2e (Terracotta Sunset Ember)
+   5. Border & Structural Line: Light #ded3c1 | Dark #334155
    ========================================================================= */
-.theme-golden {
-  --bg-app: #f4f1ea;
-  --bg-card: #fdfbf7;
-  --bg-card-elevated: #faf5eb;
-  --bg-card-nested: #f5ede0;
-  --bg-surface-interactive: #ede2cf;
-  --text-primary: #3a2e28;
-  --text-secondary: #5d4f45;
-  --text-muted: #736357;
-  --border-subtle: #ded4c3;
-  --border-accent: #d49b48;
-  --accent-primary: #d49b48;
-  --accent-primary-text: #8a532a;
-  --accent-sage: #5d6e58;
-  --accent-terracotta: #99472e;
-  --accent-sky: #7a9aab;
 
-  background-color: #f4f1ea;
-  color: #3a2e28;
+.theme-golden {
+  --bg-app: #f7f4ed;
+  --bg-card: #ffffff;
+  --bg-card-elevated: #faf7f0;
+  --bg-card-nested: #f4ede1;
+  --bg-surface-interactive: #ebdcc9;
+  --text-primary: #1a130e;
+  --text-secondary: #3b2c22;
+  --text-muted: #524338;
+  --border-subtle: #ded3c1;
+  --border-accent: #c25e2e;
+  --accent-primary: #c25e2e;
+  --accent-primary-text: #c25e2e;
+  --accent-sage: #524338;
+  --accent-terracotta: #c25e2e;
+  --accent-sky: #524338;
+
+  background-color: #f7f4ed;
+  color: #1a130e;
 }
 
 .theme-golden .parchment-card {
-  background-color: #fdfbf7;
-  border: 1px solid #ded4c3;
-  box-shadow: 0 4px 20px -2px rgba(93, 110, 88, 0.08), 0 2px 6px -1px rgba(58, 46, 40, 0.05);
-  color: #3a2e28;
+  background-color: #ffffff;
+  border: 1px solid #ded3c1;
+  box-shadow: 0 4px 16px -2px rgba(26, 19, 14, 0.05);
+  color: #1a130e;
 }
 
 .theme-golden .parchment-glow {
-  box-shadow: 0 0 25px rgba(212, 155, 72, 0.18), 0 4px 12px rgba(58, 46, 40, 0.06);
+  box-shadow: 0 0 20px rgba(194, 94, 46, 0.15), 0 4px 12px rgba(26, 19, 14, 0.05);
 }
 
 .theme-golden ::-webkit-scrollbar-track {
   background: #ede6d8;
 }
 .theme-golden ::-webkit-scrollbar-thumb {
-  background: #c7b9a5;
+  background: #ded3c1;
 }
 .theme-golden ::-webkit-scrollbar-thumb:hover {
-  background: #a9967e;
+  background: #c25e2e;
 }
 
-/* =========================================================================
-   2. DEEP BLUE TWILIGHT PALETTE (NIGHT MODE)
-   ========================================================================= */
 .theme-twilight {
-  --bg-app: #0b1324;
-  --bg-card: #131f37;
-  --bg-card-elevated: #182744;
-  --bg-card-nested: #1d2e50;
-  --bg-surface-interactive: #223658;
+  --bg-app: #0f172a;
+  --bg-card: #1e293b;
+  --bg-card-elevated: #243248;
+  --bg-card-nested: #2a3b54;
+  --bg-surface-interactive: #334155;
   --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
+  --text-secondary: #e2e8f0;
   --text-muted: #94a3b8;
-  --border-subtle: #223658;
-  --border-accent: #38bdf8;
-  --accent-primary: #38bdf8;
-  --accent-primary-text: #7dd3fc;
-  --accent-sage: #34d399;
-  --accent-terracotta: #fb923c;
-  --accent-sky: #818cf8;
+  --border-subtle: #334155;
+  --border-accent: #c25e2e;
+  --accent-primary: #c25e2e;
+  --accent-primary-text: #ff8c5a;
+  --accent-sage: #94a3b8;
+  --accent-terracotta: #c25e2e;
+  --accent-sky: #94a3b8;
 
-  background-color: #0b1324;
-  color: #f1f5f9;
+  background-color: #0f172a;
+  color: #f8fafc;
 }
 
 .theme-twilight .parchment-card {
-  background-color: #131f37 !important;
-  border: 1px solid #223658 !important;
-  color: #f1f5f9 !important;
-  box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.45), 0 2px 8px -1px rgba(0, 0, 0, 0.3);
+  background-color: #1e293b !important;
+  border: 1px solid #334155 !important;
+  color: #f8fafc !important;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
 }
 
 .theme-twilight .parchment-glow {
-  box-shadow: 0 0 30px rgba(56, 189, 248, 0.2), 0 4px 16px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 24px rgba(194, 94, 46, 0.25), 0 4px 14px rgba(0, 0, 0, 0.5);
 }
 
 .theme-twilight ::-webkit-scrollbar-track {
-  background: #0d162a;
+  background: #0f172a;
 }
 .theme-twilight ::-webkit-scrollbar-thumb {
-  background: #243556;
+  background: #334155;
 }
 .theme-twilight ::-webkit-scrollbar-thumb:hover {
-  background: #334b75;
+  background: #c25e2e;
 }
 
 /* Headings in Twilight */
@@ -104,26 +107,32 @@
 .theme-twilight h3,
 .theme-twilight h4,
 .theme-twilight .font-serif-title {
-  color: #f8fafc;
+  color: #ffffff !important;
 }
 
 /* Smooth text contrast overrides in Twilight */
 .theme-twilight .text-\[\#3a2e28\],
 .theme-twilight .text-\[\#2e2520\],
+.theme-twilight .text-\[\#1f1610\],
+.theme-twilight .text-\[\#1c140e\],
+.theme-twilight .text-\[\#2b1e16\],
 .theme-twilight .text-\[\#4a3e35\],
 .theme-twilight .text-\[\#52443a\] {
-  color: #f8fafc !important;
+  color: #ffffff !important;
 }
 
 .theme-twilight .text-\[\#5d4f45\],
 .theme-twilight .text-\[\#5c4d44\],
+.theme-twilight .text-\[\#362920\],
+.theme-twilight .text-\[\#423328\],
 .theme-twilight .text-\[\#635246\],
 .theme-twilight .text-\[\#5d4e44\] {
-  color: #cbd5e1 !important;
+  color: #e2e8f0 !important;
 }
 
 .theme-twilight .text-\[\#736357\],
 .theme-twilight .text-\[\#857467\],
+.theme-twilight .text-\[\#544337\],
 .theme-twilight .text-\[\#8a7566\],
 .theme-twilight .text-\[\#786558\],
 .theme-twilight .text-\[\#8c786a\] {

@@ -24,15 +24,23 @@ import { SketchbookWeatherIcon, WeatherConditionType } from './SketchbookWeather
 import { SketchbookQuickNote } from './SketchbookQuickNote';
 import { InteractivePhotoGalleryCarousel } from './InteractivePhotoGalleryCarousel';
 import { MoodSoundscapePlayer } from './MoodSoundscapePlayer';
+import { SpecialMomentsHub } from './SpecialMomentsHub';
 import { useLocationWeather } from '../hooks/useLocationWeather';
 import { sortSpotsByProximityAndPopularity, formatDistanceKm, estimateTravelMinutes } from '../utils/geoDistance';
 
 interface TabSunsetPlannerProps {
   lang: Language;
   theme?: ThemePalette;
+  onOpenGift?: () => void;
+  onOpenMemoryBook?: () => void;
 }
 
-export const TabSunsetPlanner: React.FC<TabSunsetPlannerProps> = ({ lang, theme = 'golden' }) => {
+export const TabSunsetPlanner: React.FC<TabSunsetPlannerProps> = ({ 
+  lang, 
+  theme = 'golden', 
+  onOpenGift,
+  onOpenMemoryBook
+}) => {
   const [isGeneratingPlan, setIsGeneratingPlan] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [selectedSpot, setSelectedSpot] = useState<SelectedLocationData | null>(null);
@@ -127,6 +135,16 @@ export const TabSunsetPlanner: React.FC<TabSunsetPlannerProps> = ({ lang, theme 
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
+      {/* FEATURE 0: Special Memories & Secret Birthday Gift Hub */}
+      {(onOpenGift || onOpenMemoryBook) && (
+        <SpecialMomentsHub 
+          onOpenGift={onOpenGift || (() => {})} 
+          onOpenMemoryBook={onOpenMemoryBook || (() => {})}
+          lang={lang} 
+          theme={theme} 
+        />
+      )}
+
       {/* FEATURE 1: Micro-Climate & Astronomical Sunset Dashboard */}
       <div className="parchment-card rounded-[24px] p-5 sm:p-6 border border-[#ded4c3] relative overflow-hidden bg-[#fbf8f2]">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">

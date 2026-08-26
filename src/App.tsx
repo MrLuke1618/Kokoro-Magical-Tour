@@ -10,6 +10,8 @@ import { TabSunsetPlanner } from './components/TabSunsetPlanner';
 import { Footer } from './components/Footer';
 import { HelpModal } from './components/HelpModal';
 import { FloatingMoodPlayerBar } from './components/FloatingMoodPlayerBar';
+import { SecretBirthdayGiftModal } from './components/SecretBirthdayGiftModal';
+import { MemoryFlipbookModal } from './components/MemoryFlipbookModal';
 
 const THEME_STORAGE_KEY = 'hanoi_sunset_theme_pref';
 const LANG_STORAGE_KEY = 'hanoi_sunset_lang_pref';
@@ -27,6 +29,8 @@ export default function App() {
   });
 
   const [isHelpOpen, setIsHelpOpen] = useState(false);
+  const [isGiftModalOpen, setIsGiftModalOpen] = useState(false);
+  const [isMemoryBookOpen, setIsMemoryBookOpen] = useState(false);
 
   // Persistent theme preference: load from localStorage if set;
   // fallback to time-of-day: Daytime (6-18) -> 'golden', Nighttime -> 'twilight'
@@ -67,13 +71,20 @@ export default function App() {
         lang={lang} 
         setLang={setLang} 
         onOpenHelp={() => setIsHelpOpen(true)} 
+        onOpenGift={() => setIsGiftModalOpen(true)}
+        onOpenMemoryBook={() => setIsMemoryBookOpen(true)}
         theme={theme} 
         setTheme={setTheme} 
       />
 
       {/* Main Single-Feature Hub: Hanoi Sunset & Golden Hour Navigator */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 pb-12">
-        <TabSunsetPlanner lang={lang} theme={theme} />
+        <TabSunsetPlanner 
+          lang={lang} 
+          theme={theme} 
+          onOpenGift={() => setIsGiftModalOpen(true)} 
+          onOpenMemoryBook={() => setIsMemoryBookOpen(true)}
+        />
       </main>
 
       {/* App Footer */}
@@ -89,6 +100,22 @@ export default function App() {
             el.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
         }} 
+      />
+
+      {/* Secret Birthday Surprise Gift Modal */}
+      <SecretBirthdayGiftModal
+        isOpen={isGiftModalOpen}
+        onClose={() => setIsGiftModalOpen(false)}
+        lang={lang}
+        theme={theme}
+      />
+
+      {/* Memory Of The Past Interactive Flipbook Modal */}
+      <MemoryFlipbookModal
+        isOpen={isMemoryBookOpen}
+        onClose={() => setIsMemoryBookOpen(false)}
+        lang={lang}
+        theme={theme}
       />
 
       {/* Help Guide Modal */}
