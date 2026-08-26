@@ -1,6 +1,6 @@
 {
-  "name": "Hanoi Sunset Companion & Studio Ghibli Edition",
-  "description": "A cozy, tactile digital sanctuary styled like a hand-painted magical sketchbook designed for exploring sunsets, cafes, style deals, and photo spots in Hanoi.",
-  "requestFramePermissions": ["geolocation"],
+  "name": "Hanoi Sunset Companion & Golden Hour Navigator",
+  "description": "An all-in-one, beautifully unified West Lake sunset navigator and golden hour expedition companion in Hanoi, featuring real-time solar microclimate tracking, AI vantage strategist, interactive distance-ranked spots, scenic photo spots carousel with live camera capture, and field journal.",
+  "requestFramePermissions": ["camera", "geolocation"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

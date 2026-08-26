@@ -4,19 +4,15 @@ import {
   X, 
   HelpCircle, 
   Sunset, 
-  ShoppingBag, 
-  Coffee, 
-  Camera, 
-  Mic, 
   MapPin, 
   Sparkles, 
-  Smartphone, 
-  Monitor, 
-  Tablet, 
-  Sun,
-  Moon,
-  Navigation as NavIcon,
-  ShieldCheck
+  Sun, 
+  Moon, 
+  BookOpen, 
+  Navigation as NavIcon, 
+  ShieldCheck, 
+  Camera,
+  Music
 } from 'lucide-react';
 import { Language, ThemePalette } from '../types';
 
@@ -36,60 +32,60 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, lang, the
       color: isGolden 
         ? 'text-[#d49b48] bg-[#d49b48]/15 border-[#d49b48]/30' 
         : 'text-[#38bdf8] bg-[#38bdf8]/15 border-[#38bdf8]/30',
-      titleVi: '1. Sổ Tay Hoàng Hôn & Thời Tiết Định Vị GPS',
-      titleEn: '1. Sunset Planner & Live GPS Weather',
-      contentVi: 'Cập nhật thời tiết và đếm ngược giờ vàng thực tế dựa trên vị trí GPS chính xác của bạn (sau khi bạn chấp nhận quyền vị trí). Nếu không bật GPS, ứng dụng sẽ tự động hiển thị dữ liệu thời tiết trực tiếp tại khu vực Hồ Tây, Hà Nội.',
-      contentEn: 'Real-time weather and golden hour countdown calculated from your exact GPS location upon granting permission. If denied, the app gracefully defaults to live conditions at West Lake, Hanoi.'
+      titleVi: '1. Trung Tâm Vi Khí Hậu & Giờ Vàng Hoàng Hôn',
+      titleEn: '1. Micro-Climate & Golden Hour Center',
+      contentVi: 'Tự động tính toán khung giờ vàng rực rỡ nhất (Golden Hour), thời điểm mặt trời lặn, hướng gió hồ, độ ẩm và tình trạng mây thực tế dựa trên vị trí GPS hoặc khu vực Hồ Tây, Hà Nội.',
+      contentEn: 'Automatically calculates the prime Golden Hour window, exact sunset minute, lake wind direction, humidity, and real-time cloud conditions based on your GPS or West Lake, Hanoi.'
     },
     {
-      icon: isGolden ? Sun : Moon,
+      icon: Sparkles,
       color: isGolden 
-        ? 'text-[#d49b48] bg-[#d49b48]/15 border-[#d49b48]/30' 
-        : 'text-[#facc15] bg-[#facc15]/15 border-[#facc15]/30',
-      titleVi: "2. Chuyển Đổi Bảng Màu 'Nắng Vàng' & 'Xanh Thẫm'",
-      titleEn: "2. 'Warm Golden Hour' & 'Deep Blue Twilight' Palette",
-      contentVi: "Ứng dụng tự động điều chỉnh bảng màu theo thời gian thực (Ban ngày: Nắng Vàng Chiều, Ban đêm: Hoàng Hôn Xanh Thẫm). Bạn có thể bấm nút chuyển đổi hình Mặt Trời / Mặt Trăng trên thanh điều hướng bất kỳ lúc nào.",
-      contentEn: "The palette automatically adapts to the time of day (Day: Warm Golden Hour, Night: Deep Blue Twilight). You can also toggle anytime using the Sun/Moon button on the top navigation bar."
+        ? 'text-[#8a532a] bg-[#8a532a]/15 border-[#8a532a]/30' 
+        : 'text-[#38bdf8] bg-[#38bdf8]/15 border-[#38bdf8]/30',
+      titleVi: '2. Chiến Lược Hoàng Hôn AI Tìm Kiếm Thực Tế',
+      titleEn: '2. Real-Time Search-Grounded AI Strategist',
+      contentVi: 'Trí tuệ nhân tạo nối mạng thời gian thực tính toán giờ xuất phát lý tưởng, vị trí ngồi tránh chói mắt và góc chụp ráng chiều đẹp nhất kèm trích dẫn nguồn web trực tiếp.',
+      contentEn: 'Live search-grounded AI computes your ideal departure time, glare-free seating position, and prime photo angles with real-time web citations.'
     },
     {
-      icon: ShoppingBag,
+      icon: NavIcon,
       color: isGolden 
         ? 'text-[#5d6e58] bg-[#5d6e58]/15 border-[#5d6e58]/30' 
         : 'text-[#34d399] bg-[#34d399]/15 border-[#34d399]/30',
-      titleVi: '3. Săn Deal & Phối Đồ Ghibli (Deal Hunter & Vision AI)',
-      titleEn: '3. Deal Hunter & Ghibli Style Advice',
-      contentVi: 'Khám phá các gợi ý trang phục vải linen thoáng mát, túi cói và phụ kiện vintage phù hợp với thời tiết Hà Nội. Nhấn "Đổi gợi ý" để AI đề xuất công thức phối đồ độc bản tức thì.',
-      contentEn: 'Explore curated discounts on linen dresses, woven straw bags, and vintage accessories suited for local weather. Click "Refresh" for instant, dynamic AI coordination tips.'
-    },
-    {
-      icon: Coffee,
-      color: isGolden 
-        ? 'text-[#99472e] bg-[#99472e]/15 border-[#99472e]/30' 
-        : 'text-[#fb923c] bg-[#fb923c]/15 border-[#fb923c]/30',
-      titleVi: '4. Góc Quán & Ghép Vị Cà Phê (Hanoi Cafes & Taste Matcher)',
-      titleEn: '4. Hanoi Cafes & Taste Matcher',
-      contentVi: 'Khám phá danh sách các quán cà phê có ban công và view hoàng hôn đẹp nhất ven hồ. Hệ thống AI Taste Matcher sẽ tự động ghép món đồ uống đặc sản (cốt dừa, cà phê trứng, trà sen) theo từng tâm trạng.',
-      contentEn: 'Discover top balcony cafes along Hanoi lakes with scenic sunset vistas. The AI Taste Matcher pairs signature local beverages (coconut coffee, egg coffee, lotus tea) to your current mood.'
+      titleVi: '3. Toạ Độ Ngắm Hoàng Hôn Xếp Theo Khoảng Cách',
+      titleEn: '3. Distance-Ranked Sunset Vantage Points',
+      contentVi: 'Sắp xếp các điểm ngắm hoàng hôn Hồ Tây đẹp nhất theo khoảng cách thực tế từ GPS của bạn, có ước lượng thời gian đi bộ / xe máy, chế độ Focus Mode và chỉ đường 1 chạm trên Google Maps.',
+      contentEn: 'Ranks top West Lake sunset spots by live distance from your GPS, complete with walking/driving time estimates, distraction-free Focus Mode, and 1-tap Google Maps directions.'
     },
     {
       icon: Camera,
       color: isGolden 
-        ? 'text-[#7a9aab] bg-[#7a9aab]/15 border-[#7a9aab]/30' 
-        : 'text-[#818cf8] bg-[#818cf8]/15 border-[#818cf8]/30',
-      titleVi: '5. Toạ Độ Sống Ảo & Randomizer (Photo Map & Outfits)',
-      titleEn: '5. Photo Coordinates & Randomizer',
-      contentVi: 'Lọc toạ độ chụp ảnh theo quận hoặc bấm "Đổi toạ độ" để nhận góc chụp độc đáo kèm thời gian vàng (ví dụ 17:35) và chỉ dẫn trang phục. Nhấp vào bất kỳ thẻ nào để mở vị trí Google Maps.',
-      contentEn: 'Filter coordinates by district or click "Refresh" for a spontaneous photo spot with precise golden hour timing (e.g. 5:35 PM) and outfit rules. Click any card for direct Google Maps navigation.'
+        ? 'text-[#a66d1f] bg-[#d49b48]/15 border-[#d49b48]/30' 
+        : 'text-[#38bdf8] bg-[#38bdf8]/15 border-[#38bdf8]/30',
+      titleVi: '4. Toạ Độ Góc Ảnh & Chụp Lưu Vào Điện Thoại',
+      titleEn: '4. Scenic Photo Carousel & Phone Camera',
+      contentVi: 'Duyệt các góc chụp Hà Nội thơ mộng qua thẻ cuộn carousel với đầy đủ gợi ý bố cục, ánh sáng và bảng màu trang phục. Bạn có thể bật camera điện thoại để chụp ảnh có đóng dấu toạ độ và lưu thẳng về máy.',
+      contentEn: 'Explore Hanoi photo spots via interactive carousel with composition tips, lighting windows, and outfit palettes. Open phone camera to snap watermarked photos and save directly to your gallery.'
     },
     {
-      icon: Mic,
+      icon: Music,
       color: isGolden 
-        ? 'text-[#2f4d5c] bg-[#7a9aab]/20 border-[#7a9aab]/40' 
-        : 'text-[#38bdf8] bg-[#38bdf8]/20 border-[#38bdf8]/40',
-      titleVi: '6. Bạn Đồng Hành Giọng Nói (Live Companion - Gemini 3.7)',
-      titleEn: '6. Live Companion (English Voice & Vietnamese Subtitles)',
-      contentVi: 'Trò chuyện bằng giọng nói với AI thời gian thực (được cấp nguồn bởi Gemini 3.7 Flash). AI phản hồi bằng giọng đọc tiếng Anh tự nhiên đồng thời hiển thị phụ đề tiếng Việt đồng bộ ngay trên màn hình.',
-      contentEn: 'Interact naturally using real-time voice powered by Gemini 3.7 Flash. The companion speaks in natural English while rendering live synchronized Vietnamese subtitles.'
+        ? 'text-[#8a532a] bg-[#8a532a]/15 border-[#8a532a]/30' 
+        : 'text-[#818cf8] bg-[#818cf8]/15 border-[#818cf8]/30',
+      titleVi: '5. Nghe Nhạc & Hòa Âm Sóng Nước Theo Tâm Trạng',
+      titleEn: '5. Mood-Based Sunset Soundscape & Music',
+      contentVi: 'Lựa chọn 6 chế độ tâm trạng hoàng hôn cài đặt sẵn (Hoàng Hôn Êm Đềm, Cà Phê Ven Hồ, Bình Yên Tĩnh Lặng, Chiều Mưa Tây Hồ, Rong Ruổi Phố Cổ, Đêm Trăng Khuya) với bộ trộn âm thanh vi khí hậu độc lập và hẹn giờ tắt tiện lợi.',
+      contentEn: 'Choose from 6 pre-set dusk mood modes with procedural acoustic synthesis, individual ambient soundscape mixer (waves, rain, breeze, vinyl, chimes), and custom sleep timers.'
+    },
+    {
+      icon: BookOpen,
+      color: isGolden 
+        ? 'text-[#99472e] bg-[#99472e]/15 border-[#99472e]/30' 
+        : 'text-[#fb923c] bg-[#fb923c]/15 border-[#fb923c]/30',
+      titleVi: '6. Sổ Tay Ký Họa & Ghi Chú Thực Địa',
+      titleEn: '6. Field Journal & Palette Notes',
+      contentVi: 'Lưu lại những góc bàn ưng ý, cảm xúc buổi chiều và ghi chú cá nhân dưới dạng sổ tay mộc mạc, tự động lưu an toàn trong bộ nhớ máy của bạn.',
+      contentEn: 'Record your favorite lakeside spots, dusk thoughts, and field reflections in a tactile parchment journal, safely saved to your local device storage.'
     }
   ];
 
@@ -132,12 +128,12 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, lang, the
                 </div>
                 <div>
                   <h2 className="font-serif-title font-bold text-xl sm:text-2xl">
-                    {lang === 'vi' ? 'Hướng Dẫn Sử Dụng & Tính Năng' : 'Sanctuary User Guide & Features'}
+                    {lang === 'vi' ? 'Hướng Dẫn Đồng Hành Hoàng Hôn Hà Nội' : 'Hanoi Sunset Navigator Guide'}
                   </h2>
                   <p className={`text-xs sm:text-sm ${isGolden ? 'text-[#736357]' : 'text-[#94a3b8]'}`}>
                     {lang === 'vi' 
-                      ? 'Khám phá trọn vẹn tất cả tính năng hoàng hôn, định vị thời tiết, săn deal và AI tại Hà Nội' 
-                      : 'Complete overview of sunset planning, GPS live weather, styling deals, and AI features'}
+                      ? 'Trải nghiệm trọn vẹn người bạn đồng hành ngắm hoàng hôn Hồ Tây với vi khí hậu, AI và sổ tay thực địa' 
+                      : 'Experience the dedicated West Lake sunset companion with microclimate, AI, and field notes'}
                   </p>
                 </div>
               </div>
@@ -160,119 +156,64 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, lang, the
             {/* Feature Sections Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {sections.map((sec, idx) => {
-                const Icon = sec.icon;
+                const IconComponent = sec.icon;
                 return (
-                  <motion.div 
+                  <div 
                     key={idx} 
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.05 + idx * 0.03, duration: 0.25 }}
-                    className={`p-4 rounded-2xl border space-y-2.5 shadow-2xs transition-colors ${
+                    className={`p-4 rounded-2xl border space-y-2 transition-all ${
                       isGolden 
-                        ? 'bg-[#fdfbf7] border-[#e2d7c2] hover:border-[#d49b48]/60 text-[#3a2e28]' 
-                        : 'bg-[#17243e] border-[#293c60] hover:border-[#38bdf8]/60 text-[#f1f5f9]'
+                        ? 'bg-[#fdfbf7] border-[#e2d5be] shadow-2xs hover:border-[#d49b48]/60' 
+                        : 'bg-[#182542] border-[#253961] shadow-2xs hover:border-[#38bdf8]/50'
                     }`}
                   >
-                    <div className="flex items-center gap-2">
-                      <div className={`p-2 rounded-xl border ${sec.color}`}>
-                        <Icon className="w-4 h-4" />
+                    <div className="flex items-center gap-2.5">
+                      <div className={`w-8 h-8 rounded-xl border flex items-center justify-center ${sec.color}`}>
+                        <IconComponent className="w-4 h-4" />
                       </div>
-                      <h3 className="font-serif-title font-bold text-sm sm:text-base">
+                      <h4 className="font-serif-title font-bold text-sm sm:text-base">
                         {lang === 'vi' ? sec.titleVi : sec.titleEn}
-                      </h3>
+                      </h4>
                     </div>
-                    <p className={`text-xs sm:text-sm leading-relaxed ${
-                      isGolden ? 'text-[#5d4e44]' : 'text-[#cbd5e1]'
-                    }`}>
+                    <p className={`text-xs leading-relaxed ${isGolden ? 'text-[#5c4a3e]' : 'text-[#94a3b8]'}`}>
                       {lang === 'vi' ? sec.contentVi : sec.contentEn}
                     </p>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>
 
-            {/* GPS Permission & Privacy Notice */}
-            <div className={`p-4 rounded-2xl border flex items-start gap-3 ${
+            {/* Privacy & Safety Note */}
+            <div className={`p-4 rounded-2xl border flex items-start gap-3 text-xs ${
               isGolden 
-                ? 'bg-[#5d6e58]/10 border-[#5d6e58]/30 text-[#3b4b39]' 
-                : 'bg-[#065f46]/20 border-[#059669]/40 text-[#a7f3d0]'
+                ? 'bg-[#f3ede1] border-[#d8caa6] text-[#635345]' 
+                : 'bg-[#16233d] border-[#293d66] text-[#94a3b8]'
             }`}>
-              <ShieldCheck className={`w-5 h-5 shrink-0 mt-0.5 ${isGolden ? 'text-[#5d6e58]' : 'text-[#34d399]'}`} />
-              <div className="text-xs sm:text-sm space-y-1">
+              <ShieldCheck className={`w-4 h-4 mt-0.5 shrink-0 ${isGolden ? 'text-[#5d6e58]' : 'text-[#34d399]'}`} />
+              <div className="space-y-1">
                 <span className="font-bold">
-                  {lang === 'vi' ? '📍 Quyền Vị Trí & Bảo Mật:' : '📍 Location Permission & Privacy Guarantee:'}
+                  {lang === 'vi' ? 'Quyền Riêng Tư & An Toàn Dữ Liệu' : 'Privacy & Device Safety'}
                 </span>
-                <p className={isGolden ? 'text-[#485946]' : 'text-[#d1fae5]'}>
+                <p>
                   {lang === 'vi'
-                    ? 'Khi bạn cho phép truy cập vị trí, toạ độ GPS chỉ được sử dụng trực tiếp trên trình duyệt để tính toán góc mặt trời, giờ hoàng hôn và thời tiết địa phương. Không có bất kỳ thông tin vị trí nào bị thu thập hoặc lưu trữ trên máy chủ.'
-                    : 'When location access is allowed, GPS coordinates are processed directly within your browser solely to query live weather and compute solar sunset angles. No personal location data is tracked or saved.'}
+                    ? 'Ứng dụng chỉ sử dụng toạ độ GPS để tính toán khoảng cách và thời tiết vi khí hậu trên máy của bạn. Mọi ghi chú sổ tay đều được lưu trữ bảo mật cục bộ.'
+                    : 'GPS coordinates are exclusively used on-device for distance and micro-climate calculations. All sketchbook notes are stored locally.'}
                 </p>
               </div>
             </div>
 
-            {/* Multi-Device Optimization Guide */}
-            <div className={`p-4 rounded-2xl border space-y-3 ${
-              isGolden 
-                ? 'bg-[#faf2e3] border-[#d8caa6] text-[#3a2e28]' 
-                : 'bg-[#182642] border-[#2c4068] text-[#f1f5f9]'
-            }`}>
-              <h3 className="font-serif-title font-bold text-sm sm:text-base flex items-center gap-2">
-                <Sparkles className={`w-4 h-4 ${isGolden ? 'text-[#d49b48]' : 'text-[#38bdf8]'}`} />
-                <span>{lang === 'vi' ? 'Tối Ưu Hoá Cho Mọi Thiết Bị' : 'Optimized for All Devices'}</span>
-              </h3>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                <div className={`p-3 rounded-xl border flex items-start gap-2 ${
-                  isGolden ? 'bg-[#fdfbf7] border-[#e2d8c3]' : 'bg-[#1a2b4b] border-[#2b3f66]'
-                }`}>
-                  <Smartphone className={`w-4 h-4 shrink-0 mt-0.5 ${isGolden ? 'text-[#d49b48]' : 'text-[#38bdf8]'}`} />
-                  <div>
-                    <span className="font-bold block mb-0.5">Mobile (iOS / Android)</span>
-                    <span className={isGolden ? 'text-[#52443a]' : 'text-[#cbd5e1]'}>
-                      {lang === 'vi' ? 'Thao tác chạm >44px, nút chuyển chế độ màu tiện lợi.' : 'Touch-friendly targets >44px with quick theme toggles.'}
-                    </span>
-                  </div>
-                </div>
-
-                <div className={`p-3 rounded-xl border flex items-start gap-2 ${
-                  isGolden ? 'bg-[#fdfbf7] border-[#e2d8c3]' : 'bg-[#1a2b4b] border-[#2b3f66]'
-                }`}>
-                  <Tablet className={`w-4 h-4 shrink-0 mt-0.5 ${isGolden ? 'text-[#5d6e58]' : 'text-[#34d399]'}`} />
-                  <div>
-                    <span className="font-bold block mb-0.5">Tablet / iPad</span>
-                    <span className={isGolden ? 'text-[#52443a]' : 'text-[#cbd5e1]'}>
-                      {lang === 'vi' ? 'Bố cục 2 cột trực quan như quyển sổ tay mỹ thuật.' : 'Tactile sketchbook layout with rich two-column cards.'}
-                    </span>
-                  </div>
-                </div>
-
-                <div className={`p-3 rounded-xl border flex items-start gap-2 ${
-                  isGolden ? 'bg-[#fdfbf7] border-[#e2d8c3]' : 'bg-[#1a2b4b] border-[#2b3f66]'
-                }`}>
-                  <Monitor className={`w-4 h-4 shrink-0 mt-0.5 ${isGolden ? 'text-[#7a9aab]' : 'text-[#818cf8]'}`} />
-                  <div>
-                    <span className="font-bold block mb-0.5">PC / Laptop</span>
-                    <span className={isGolden ? 'text-[#52443a]' : 'text-[#cbd5e1]'}>
-                      {lang === 'vi' ? 'Trải nghiệm màn hình rộng độ phân giải cao với phím tắt.' : 'Expanded widescreen layout with detailed inspectors.'}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Footer Button */}
+            {/* Footer Close Button */}
             <div className="flex justify-end pt-2">
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={onClose}
-                className={`px-6 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all shadow-xs cursor-pointer ${
+                className={`px-5 py-2.5 rounded-xl font-semibold text-xs transition-all shadow-xs cursor-pointer ${
                   isGolden 
-                    ? 'bg-[#3a2e28] hover:bg-[#4d3d35] text-[#fdfbf7]' 
-                    : 'bg-[#2563eb] hover:bg-[#1d4ed8] text-[#ffffff]'
+                    ? 'bg-[#3a2e28] hover:bg-[#52443a] text-[#fdfbf7]' 
+                    : 'bg-[#38bdf8] hover:bg-[#0284c7] text-[#0f172a]'
                 }`}
               >
-                {lang === 'vi' ? 'Đã Hiểu, Bắt Đầu Khám Phá' : 'Got It, Start Exploring'}
+                {lang === 'vi' ? 'Đã hiểu • Bắt đầu khám phá' : 'Got it • Start Exploring'}
               </motion.button>
             </div>
           </motion.div>

@@ -22,6 +22,8 @@ import { SUNSET_SPOTS } from '../data/mockData';
 import { LocationInspectorModal, SelectedLocationData } from './LocationInspectorModal';
 import { SketchbookWeatherIcon, WeatherConditionType } from './SketchbookWeatherIcon';
 import { SketchbookQuickNote } from './SketchbookQuickNote';
+import { InteractivePhotoGalleryCarousel } from './InteractivePhotoGalleryCarousel';
+import { MoodSoundscapePlayer } from './MoodSoundscapePlayer';
 import { useLocationWeather } from '../hooks/useLocationWeather';
 import { sortSpotsByProximityAndPopularity, formatDistanceKm, estimateTravelMinutes } from '../utils/geoDistance';
 
@@ -512,7 +514,22 @@ export const TabSunsetPlanner: React.FC<TabSunsetPlannerProps> = ({ lang, theme 
         </div>
       </div>
 
-      {/* FEATURE 4: Personal Sunset Sketchbook & Quick Field Notes */}
+      {/* FEATURE 4: Interactive Scenic Photo Spots Carousel & Phone Camera Capture */}
+      <InteractivePhotoGalleryCarousel
+        lang={lang}
+        theme={theme}
+        userLat={weather.latitude}
+        userLng={weather.longitude}
+        temperature={weather.temperature}
+        sunsetTime={weather.sunsetTime}
+      />
+
+      {/* FEATURE 5: Sunset Mood Soundscape & Music Player (Multiple Pre-set Modes) */}
+      <div id="mood-music-player-section">
+        <MoodSoundscapePlayer lang={lang} theme={theme} />
+      </div>
+
+      {/* FEATURE 6: Personal Sunset Sketchbook & Quick Field Notes */}
       <div className="space-y-3">
         <div>
           <h3 className="text-lg sm:text-xl font-serif-title font-bold text-[#3a2e28]">

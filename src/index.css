@@ -260,11 +260,14 @@
 .font-mode-vi h3,
 .font-mode-vi h4,
 .font-mode-vi .font-serif-title {
-  font-family: 'Lora', Georgia, serif;
+  font-family: 'Lora', 'Playfair Display', Georgia, serif;
   letter-spacing: -0.015em;
 }
 .font-mode-vi .font-handwritten {
-  font-family: 'Caveat', cursive;
+  font-family: 'Dancing Script', 'Caveat', cursive;
+}
+.font-vietnamese-quote {
+  font-family: 'Dancing Script', 'Lora', 'Be Vietnam Pro', cursive, serif;
 }
 
 .font-mode-en {
@@ -280,6 +283,32 @@
 }
 .font-mode-en .font-handwritten {
   font-family: 'Kalam', cursive;
+}
+.font-mode-en .font-vietnamese-quote {
+  font-family: 'Dancing Script', 'Playfair Display', cursive, serif;
+}
+
+/* =========================================================================
+   MOBILE RESPONSIVENESS & TOUCH TARGETS (PORTRAIT & LANDSCAPE)
+   ========================================================================= */
+@media (max-width: 640px) {
+  /* Safe touch targets on mobile */
+  button, 
+  [role="button"],
+  input[type="button"],
+  input[type="submit"] {
+    min-height: 40px;
+  }
+}
+
+/* Landscape mobile optimization (short screen height) */
+@media (max-height: 520px) and (orientation: landscape) {
+  .parchment-card {
+    padding: 0.875rem !important;
+  }
+  .sticky {
+    position: relative !important;
+  }
 }
 
 /* =========================================================================
