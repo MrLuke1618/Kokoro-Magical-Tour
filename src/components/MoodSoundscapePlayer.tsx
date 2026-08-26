@@ -163,14 +163,14 @@ export const MoodSoundscapePlayer: React.FC<MoodSoundscapePlayerProps> = ({
   }, [isPlaying, isGolden]);
 
   // Handle Mood Selection
-  const handleSelectMood = (preset: MoodPreset) => {
+  const handleSelectMood = async (preset: MoodPreset) => {
     setActiveMood(preset);
-    moodAudioEngine.selectMood(preset);
+    await moodAudioEngine.selectMood(preset);
   };
 
   // Toggle Play / Pause
-  const handleTogglePlay = () => {
-    moodAudioEngine.toggle();
+  const handleTogglePlay = async () => {
+    await moodAudioEngine.toggle();
   };
 
   // Sleep Timer Selection
@@ -181,43 +181,43 @@ export const MoodSoundscapePlayer: React.FC<MoodSoundscapePlayerProps> = ({
   };
 
   return (
-    <div className="parchment-card rounded-[24px] p-5 sm:p-6 border border-[#ded4c3] bg-[#fcf9f2] shadow-xs space-y-6">
+    <div className="parchment-card rounded-[22px] sm:rounded-[24px] p-4 sm:p-6 border border-[#ded4c3] bg-[#fcf9f2] shadow-xs space-y-5 sm:space-y-6">
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#ded4c3]/80 pb-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5 border-b border-[#ded4c3]/80 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-7 h-7 rounded-[10px] bg-[#99472e]/15 text-[#99472e] flex items-center justify-center border border-[#99472e]/30">
+            <span className="w-7 h-7 rounded-[10px] bg-[#99472e]/15 text-[#99472e] flex items-center justify-center border border-[#99472e]/30 shrink-0">
               <Music className="w-4 h-4" />
             </span>
-            <h3 className="font-serif-title font-bold text-lg sm:text-xl text-[#3a2e28] flex items-center gap-2">
+            <h3 className="font-serif-title font-bold text-base sm:text-xl text-[#3a2e28] flex items-center gap-2 flex-wrap">
               <span>{lang === 'vi' ? 'Không Gian Âm Nhạc Theo Tâm Trạng' : 'Sunset Mood Soundscape & Music'}</span>
-              <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#99472e]/15 text-[#99472e] font-bold">
+              <span className="text-[11px] sm:text-xs px-2.5 py-0.5 rounded-full bg-[#99472e]/15 text-[#99472e] font-bold">
                 {MOOD_PRESETS.length} {lang === 'vi' ? 'Chế độ' : 'Modes'}
               </span>
             </h3>
           </div>
-          <p className="text-xs sm:text-sm text-[#736357] mt-1">
+          <p className="text-xs sm:text-sm text-[#736357] mt-1 leading-relaxed">
             {lang === 'vi'
-              ? 'Lắng nghe những giai điệu mộc mạc và âm thanh vi khí hậu Hồ Tây thư thái theo từng cung bậc cảm xúc'
-              : 'Immerse in procedural acoustic melodies and West Lake ambient soundscapes tuned for your dusk moods'}
+              ? 'Lắng nghe những giai điệu mộc mạc và âm thanh vi khí hậu Hồ Tây thư thái theo từng cung bậc cảm xúc (Tương thích 100% điện thoại & tablet)'
+              : 'Immerse in procedural acoustic melodies and West Lake ambient soundscapes tuned for your dusk moods (Mobile & Tablet ready)'}
           </p>
         </div>
 
-        {/* Master Play Button & Sleep Timer Controls */}
-        <div className="flex items-center gap-2 self-start sm:self-auto">
+        {/* Master Play Button & Controls Toolbar */}
+        <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap w-full sm:w-auto">
           {/* Sleep Timer Toggle */}
-          <div className="relative">
+          <div className="relative flex-1 sm:flex-none">
             <button
               onClick={() => setShowTimerMenu(!showTimerMenu)}
-              className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all border cursor-pointer ${
+              className={`w-full sm:w-auto min-h-[42px] px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all border cursor-pointer active:scale-95 touch-manipulation ${
                 sleepTimerMinutes > 0
                   ? 'bg-[#d49b48]/20 border-[#d49b48] text-[#8a532a]'
                   : 'bg-[#ebe2d0] border-[#d8caa6] text-[#635345] hover:bg-[#ded1bc]'
               }`}
               title={lang === 'vi' ? 'Hẹn giờ tắt nhạc' : 'Sleep Timer'}
             >
-              <Clock className="w-3.5 h-3.5 text-[#a66d1f]" />
-              <span>{timerCountdown || (lang === 'vi' ? 'Hẹn Giờ Tắt' : 'Timer')}</span>
+              <Clock className="w-3.5 h-3.5 text-[#a66d1f] shrink-0" />
+              <span className="truncate">{timerCountdown || (lang === 'vi' ? 'Hẹn Giờ Tắt' : 'Timer')}</span>
             </button>
 
             {/* Dropdown Menu */}
@@ -227,7 +227,7 @@ export const MoodSoundscapePlayer: React.FC<MoodSoundscapePlayerProps> = ({
                   initial={{ opacity: 0, y: 8, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.95 }}
-                  className="absolute right-0 top-full mt-2 w-44 rounded-2xl bg-[#fdfbf7] border border-[#d8caa6] shadow-xl p-1.5 z-30 space-y-1"
+                  className="absolute right-0 top-full mt-2 w-48 rounded-2xl bg-[#fdfbf7] border border-[#d8caa6] shadow-xl p-1.5 z-30 space-y-1"
                 >
                   <div className="px-2.5 py-1 text-[11px] font-bold text-[#8a7566] uppercase tracking-wider border-b border-[#ebdcc5]">
                     {lang === 'vi' ? 'Tự Động Tắt Sau:' : 'Sleep Timer:'}
@@ -236,7 +236,7 @@ export const MoodSoundscapePlayer: React.FC<MoodSoundscapePlayerProps> = ({
                     <button
                       key={mins}
                       onClick={() => handleSetTimer(mins)}
-                      className={`w-full px-2.5 py-1.5 rounded-lg text-left text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer ${
+                      className={`w-full px-2.5 py-2 rounded-lg text-left text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer active:bg-[#ebdcc4] touch-manipulation ${
                         sleepTimerMinutes === mins
                           ? 'bg-[#d49b48]/20 text-[#8a532a]'
                           : 'text-[#4a392e] hover:bg-[#f4eee1]'
@@ -258,30 +258,30 @@ export const MoodSoundscapePlayer: React.FC<MoodSoundscapePlayerProps> = ({
           {/* Sound Mixer Panel Toggle */}
           <button
             onClick={() => setShowMixer(!showMixer)}
-            className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all border cursor-pointer ${
+            className={`flex-1 sm:flex-none min-h-[42px] px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all border cursor-pointer active:scale-95 touch-manipulation ${
               showMixer
                 ? 'bg-[#3a2e28] text-[#fdfbf7] border-[#3a2e28]'
                 : 'bg-[#ebe2d0] border-[#d8caa6] text-[#635345] hover:bg-[#ded1bc]'
             }`}
           >
-            <Sliders className="w-3.5 h-3.5 text-[#d49b48]" />
-            <span>{lang === 'vi' ? 'Bộ Trộn Âm' : 'Mixer'}</span>
+            <Sliders className="w-3.5 h-3.5 text-[#d49b48] shrink-0" />
+            <span className="truncate">{lang === 'vi' ? 'Bộ Trộn Âm' : 'Mixer'}</span>
           </button>
 
           {/* Master Play / Pause Button */}
           <button
             onClick={handleTogglePlay}
-            className="px-4 py-2 rounded-xl bg-[#99472e] hover:bg-[#853a23] active:scale-97 text-[#fdfbf7] font-semibold text-xs flex items-center gap-2 transition-all shadow-xs cursor-pointer"
+            className="w-full sm:w-auto min-h-[42px] px-4 py-2 rounded-xl bg-[#99472e] hover:bg-[#853a23] active:scale-95 text-[#fdfbf7] font-semibold text-xs flex items-center justify-center gap-2 transition-all shadow-xs cursor-pointer touch-manipulation"
           >
             {isPlaying ? (
               <>
-                <Pause className="w-3.5 h-3.5 text-[#fcd34d]" />
-                <span>{lang === 'vi' ? 'Tạm Dừng' : 'Pause'}</span>
+                <Pause className="w-4 h-4 text-[#fcd34d]" />
+                <span className="font-bold">{lang === 'vi' ? 'Tạm Dừng' : 'Pause'}</span>
               </>
             ) : (
               <>
-                <Play className="w-3.5 h-3.5 text-[#fcd34d] ml-0.5" />
-                <span>{lang === 'vi' ? 'Bật Nhạc' : 'Play'}</span>
+                <Play className="w-4 h-4 text-[#fcd34d] ml-0.5" />
+                <span className="font-bold">{lang === 'vi' ? 'Bật Nhạc' : 'Play'}</span>
               </>
             )}
           </button>
@@ -289,11 +289,15 @@ export const MoodSoundscapePlayer: React.FC<MoodSoundscapePlayerProps> = ({
       </div>
 
       {/* ACTIVE MOOD SPOTLIGHT & VINYL TURNTABLE CARD */}
-      <div className={`p-4 sm:p-5 rounded-[22px] border border-[#d8caa6] bg-gradient-to-r ${activeMood.bgGradient} flex flex-col md:flex-row items-center justify-between gap-5 shadow-xs relative overflow-hidden transition-all duration-500`}>
+      <div className={`p-4 sm:p-5 rounded-[20px] sm:rounded-[22px] border border-[#d8caa6] bg-gradient-to-r ${activeMood.bgGradient} flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-5 shadow-xs relative overflow-hidden transition-all duration-500`}>
         {/* Vinyl Disc Animation & Current Mode Info */}
-        <div className="flex items-center gap-4 w-full md:w-auto">
+        <div className="flex items-center gap-3.5 sm:gap-4 w-full md:w-auto min-w-0">
           {/* Rotating Vinyl Disc */}
-          <div className="relative shrink-0">
+          <div 
+            onClick={handleTogglePlay}
+            className="relative shrink-0 cursor-pointer group active:scale-95 transition-transform"
+            title={isPlaying ? 'Pause' : 'Play'}
+          >
             <div 
               className={`w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#1e1b18] border-2 border-[#d49b48]/60 p-1 shadow-lg flex items-center justify-center transition-transform duration-1000 ${
                 isPlaying ? 'animate-spin-slow' : ''
@@ -310,21 +314,19 @@ export const MoodSoundscapePlayer: React.FC<MoodSoundscapePlayerProps> = ({
             </div>
 
             {/* Play/Pause Mini Badge */}
-            <button
-              onClick={handleTogglePlay}
-              className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#3a2e28] text-white flex items-center justify-center shadow-md border border-[#d49b48] cursor-pointer active:scale-90"
-              title={isPlaying ? 'Pause' : 'Play'}
+            <div
+              className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#3a2e28] text-white flex items-center justify-center shadow-md border border-[#d49b48]"
             >
               {isPlaying ? (
                 <Pause className="w-3.5 h-3.5 text-[#d49b48]" />
               ) : (
                 <Play className="w-3.5 h-3.5 text-[#d49b48] ml-0.5" />
               )}
-            </button>
+            </div>
           </div>
 
           {/* Text Title & Tagline */}
-          <div className="space-y-1">
+          <div className="space-y-1 min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap">
               <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${activeMood.badgeBg} ${activeMood.badgeText}`}>
                 {activeMood.bpm} BPM • {activeMood.melodyType.toUpperCase()}
@@ -332,32 +334,32 @@ export const MoodSoundscapePlayer: React.FC<MoodSoundscapePlayerProps> = ({
               {isPlaying && (
                 <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full flex items-center gap-1 animate-pulse">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-                  <span>{lang === 'vi' ? 'Đang Phát Trực Tiếp' : 'Live Playing'}</span>
+                  <span>{lang === 'vi' ? 'Đang Phát' : 'Live'}</span>
                 </span>
               )}
             </div>
 
-            <h4 className="font-serif-title font-bold text-lg sm:text-2xl text-[#3a2e28]">
+            <h4 className="font-serif-title font-bold text-base sm:text-2xl text-[#3a2e28] truncate">
               {lang === 'vi' ? activeMood.nameVi : activeMood.nameEn}
             </h4>
 
-            <p className="text-xs text-[#5c4a3e] max-w-md line-clamp-2">
+            <p className="text-xs text-[#5c4a3e] max-w-md line-clamp-2 leading-relaxed">
               {lang === 'vi' ? activeMood.taglineVi : activeMood.taglineEn}
             </p>
           </div>
         </div>
 
         {/* Real-time Visualizer Canvas */}
-        <div className="w-full md:w-48 flex flex-col items-center md:items-end gap-1.5">
+        <div className="w-full md:w-48 flex flex-col items-center md:items-end gap-1.5 pt-2 md:pt-0 border-t md:border-t-0 border-[#d8caa6]/50">
           <canvas
             ref={canvasRef}
             width={180}
-            height={40}
-            className="w-full max-w-[180px] h-[40px] rounded-lg bg-black/5 p-1"
+            height={36}
+            className="w-full max-w-[200px] h-[36px] rounded-lg bg-black/5 p-1"
           />
-          <div className="flex items-center gap-2 text-[10px] text-[#736357]">
+          <div className="flex items-center gap-1.5 text-[10px] text-[#736357]">
             <Sparkles className="w-3 h-3 text-[#d49b48]" />
-            <span>{lang === 'vi' ? 'Hòa âm sóng nước Web Audio' : 'Web Audio Procedural Harmony'}</span>
+            <span>{lang === 'vi' ? 'Hòa âm Web Audio mộc' : 'Web Audio Harmony'}</span>
           </div>
         </div>
       </div>
@@ -369,34 +371,34 @@ export const MoodSoundscapePlayer: React.FC<MoodSoundscapePlayerProps> = ({
           <span>{lang === 'vi' ? 'Chọn chế độ tâm trạng hoàng hôn:' : 'Select Sunset Mood Mode:'}</span>
         </label>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
           {MOOD_PRESETS.map((preset) => {
             const isSelected = activeMood.id === preset.id;
             return (
               <motion.button
                 key={preset.id}
-                whileHover={{ scale: 1.015 }}
-                whileTap={{ scale: 0.985 }}
+                whileHover={{ scale: 1.012 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => handleSelectMood(preset)}
-                className={`p-3.5 rounded-[18px] border text-left transition-all relative overflow-hidden flex flex-col justify-between cursor-pointer ${
+                className={`p-3.5 sm:p-4 rounded-[18px] border text-left transition-all relative overflow-hidden flex flex-col justify-between cursor-pointer touch-manipulation min-h-[104px] ${
                   isSelected
                     ? 'border-2 border-[#d49b48] bg-[#fdfbf7] shadow-md ring-2 ring-[#d49b48]/20'
-                    : 'border-[#ded4c3] bg-[#faf6ed] hover:bg-[#f4efe3] hover:border-[#c8b9a2]'
+                    : 'border-[#ded4c3] bg-[#faf6ed] hover:bg-[#f4efe3] active:bg-[#efe8d8] hover:border-[#c8b9a2]'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xl p-1 rounded-lg bg-white/70 shadow-2xs">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="text-xl p-1 rounded-lg bg-white/70 shadow-2xs shrink-0">
                         {preset.emoji}
                       </span>
-                      <h5 className="font-serif-title font-bold text-sm text-[#3a2e28]">
+                      <h5 className="font-serif-title font-bold text-sm text-[#3a2e28] truncate">
                         {lang === 'vi' ? preset.nameVi : preset.nameEn}
                       </h5>
                     </div>
 
                     {isSelected && isPlaying && (
-                      <div className="flex items-center gap-0.5">
+                      <div className="flex items-center gap-0.5 shrink-0">
                         <span className="w-1 h-3 rounded-full bg-[#d49b48] animate-pulse" />
                         <span className="w-1 h-4 rounded-full bg-[#99472e] animate-pulse delay-75" />
                         <span className="w-1 h-2 rounded-full bg-[#d49b48] animate-pulse delay-150" />
@@ -412,7 +414,7 @@ export const MoodSoundscapePlayer: React.FC<MoodSoundscapePlayerProps> = ({
                 <div className="pt-2.5 mt-2 border-t border-[#ded4c3]/60 flex items-center justify-between text-[10px] text-[#8a7566]">
                   <span className="font-mono">{preset.bpm} BPM</span>
                   <span className={`font-semibold px-2 py-0.5 rounded-md ${preset.badgeBg} ${preset.badgeText}`}>
-                    {isSelected ? (lang === 'vi' ? 'Đang chọn' : 'Active') : (lang === 'vi' ? 'Nghe thử' : 'Tune in')}
+                    {isSelected ? (isPlaying ? (lang === 'vi' ? 'Đang phát' : 'Playing') : (lang === 'vi' ? 'Đang chọn' : 'Active')) : (lang === 'vi' ? 'Nghe thử' : 'Tune in')}
                   </span>
                 </div>
               </motion.button>
@@ -449,16 +451,16 @@ export const MoodSoundscapePlayer: React.FC<MoodSoundscapePlayerProps> = ({
                   setVinylVol(activeMood.defaults.vinylVol);
                   setChimesVol(activeMood.defaults.chimesVol);
                 }}
-                className="text-[11px] font-semibold text-[#8a532a] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-[#8a532a] hover:underline cursor-pointer active:opacity-70 p-1"
               >
                 {lang === 'vi' ? 'Khôi phục mặc định' : 'Reset Preset'}
               </button>
             </div>
 
             {/* 6 Individual Sound Channels */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
               {/* 1. Melody / Instrument */}
-              <div className="p-3 rounded-xl bg-[#fdfbf7] border border-[#ded4c3] space-y-1.5">
+              <div className="p-3.5 rounded-xl bg-[#fdfbf7] border border-[#ded4c3] space-y-2">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-[#3a2e28] flex items-center gap-1.5">
                     <Music className="w-3.5 h-3.5 text-[#d49b48]" />
@@ -477,12 +479,12 @@ export const MoodSoundscapePlayer: React.FC<MoodSoundscapePlayerProps> = ({
                     setMelodyVol(v);
                     moodAudioEngine.setLayerVolume('melody', v);
                   }}
-                  className="w-full accent-[#d49b48] cursor-pointer"
+                  className="w-full h-6 accent-[#d49b48] cursor-pointer touch-manipulation"
                 />
               </div>
 
               {/* 2. Lake Waves */}
-              <div className="p-3 rounded-xl bg-[#fdfbf7] border border-[#ded4c3] space-y-1.5">
+              <div className="p-3.5 rounded-xl bg-[#fdfbf7] border border-[#ded4c3] space-y-2">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-[#3a2e28] flex items-center gap-1.5">
                     <Waves className="w-3.5 h-3.5 text-[#3b82f6]" />
@@ -501,12 +503,12 @@ export const MoodSoundscapePlayer: React.FC<MoodSoundscapePlayerProps> = ({
                     setWavesVol(v);
                     moodAudioEngine.setLayerVolume('waves', v);
                   }}
-                  className="w-full accent-[#3b82f6] cursor-pointer"
+                  className="w-full h-6 accent-[#3b82f6] cursor-pointer touch-manipulation"
                 />
               </div>
 
               {/* 3. Lotus Rain */}
-              <div className="p-3 rounded-xl bg-[#fdfbf7] border border-[#ded4c3] space-y-1.5">
+              <div className="p-3.5 rounded-xl bg-[#fdfbf7] border border-[#ded4c3] space-y-2">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-[#3a2e28] flex items-center gap-1.5">
                     <CloudRain className="w-3.5 h-3.5 text-[#0284c7]" />
@@ -525,12 +527,12 @@ export const MoodSoundscapePlayer: React.FC<MoodSoundscapePlayerProps> = ({
                     setRainVol(v);
                     moodAudioEngine.setLayerVolume('rain', v);
                   }}
-                  className="w-full accent-[#0284c7] cursor-pointer"
+                  className="w-full h-6 accent-[#0284c7] cursor-pointer touch-manipulation"
                 />
               </div>
 
               {/* 4. Lake Breeze */}
-              <div className="p-3 rounded-xl bg-[#fdfbf7] border border-[#ded4c3] space-y-1.5">
+              <div className="p-3.5 rounded-xl bg-[#fdfbf7] border border-[#ded4c3] space-y-2">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-[#3a2e28] flex items-center gap-1.5">
                     <Wind className="w-3.5 h-3.5 text-[#10b981]" />
@@ -549,12 +551,12 @@ export const MoodSoundscapePlayer: React.FC<MoodSoundscapePlayerProps> = ({
                     setWindVol(v);
                     moodAudioEngine.setLayerVolume('wind', v);
                   }}
-                  className="w-full accent-[#10b981] cursor-pointer"
+                  className="w-full h-6 accent-[#10b981] cursor-pointer touch-manipulation"
                 />
               </div>
 
               {/* 5. Vinyl Crackle */}
-              <div className="p-3 rounded-xl bg-[#fdfbf7] border border-[#ded4c3] space-y-1.5">
+              <div className="p-3.5 rounded-xl bg-[#fdfbf7] border border-[#ded4c3] space-y-2">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-[#3a2e28] flex items-center gap-1.5">
                     <Radio className="w-3.5 h-3.5 text-[#8a532a]" />
@@ -573,12 +575,12 @@ export const MoodSoundscapePlayer: React.FC<MoodSoundscapePlayerProps> = ({
                     setVinylVol(v);
                     moodAudioEngine.setLayerVolume('vinyl', v);
                   }}
-                  className="w-full accent-[#8a532a] cursor-pointer"
+                  className="w-full h-6 accent-[#8a532a] cursor-pointer touch-manipulation"
                 />
               </div>
 
               {/* 6. Zen Pagoda Chimes */}
-              <div className="p-3 rounded-xl bg-[#fdfbf7] border border-[#ded4c3] space-y-1.5">
+              <div className="p-3.5 rounded-xl bg-[#fdfbf7] border border-[#ded4c3] space-y-2">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-[#3a2e28] flex items-center gap-1.5">
                     <Bell className="w-3.5 h-3.5 text-[#eab308]" />
@@ -597,7 +599,7 @@ export const MoodSoundscapePlayer: React.FC<MoodSoundscapePlayerProps> = ({
                     setChimesVol(v);
                     moodAudioEngine.setLayerVolume('chimes', v);
                   }}
-                  className="w-full accent-[#eab308] cursor-pointer"
+                  className="w-full h-6 accent-[#eab308] cursor-pointer touch-manipulation"
                 />
               </div>
             </div>

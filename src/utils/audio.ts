@@ -7,10 +7,30 @@ class AmbientSoundEngine {
   private isPlaying: boolean = false;
   private activeMelodyNodes: AudioNode[] = [];
 
+  constructor() {
+    if (typeof window !== 'undefined') {
+      const unlock = () => {
+        this.init();
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        window.removeEventListener('touchstart', unlock, true);
+        window.removeEventListener('touchend', unlock, true);
+        window.removeEventListener('click', unlock, true);
+      };
+      window.addEventListener('touchstart', unlock, { capture: true, once: true });
+      window.addEventListener('touchend', unlock, { capture: true, once: true });
+      window.addEventListener('click', unlock, { capture: true, once: true });
+    }
+  }
+
   public init() {
     if (!this.ctx) {
       const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      this.ctx = new AudioCtx();
+      this.ctx = new AudioCtx({ latencyHint: 'interactive' });
+    }
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
     }
   }
 
@@ -18,7 +38,7 @@ class AmbientSoundEngine {
     this.init();
     if (!this.ctx) return;
     if (this.ctx.state === 'suspended') {
-      this.ctx.resume();
+      this.ctx.resume().catch(() => {});
     }
 
     if (this.isPlaying) return;

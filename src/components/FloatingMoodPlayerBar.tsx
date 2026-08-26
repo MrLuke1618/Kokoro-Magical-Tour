@@ -56,8 +56,8 @@ export const FloatingMoodPlayerBar: React.FC<FloatingMoodPlayerBarProps> = ({
     return () => clearInterval(interval);
   }, []);
 
-  const handleTogglePlay = () => {
-    moodAudioEngine.toggle();
+  const handleTogglePlay = async () => {
+    await moodAudioEngine.toggle();
   };
 
   const handleToggleMute = () => {
@@ -73,22 +73,22 @@ export const FloatingMoodPlayerBar: React.FC<FloatingMoodPlayerBarProps> = ({
   if (!isPlaying && !isExpanded) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-40 max-w-[calc(100vw-2rem)] sm:max-w-md">
+    <div className="fixed bottom-3 sm:bottom-4 right-3 sm:right-4 left-3 sm:left-auto z-40 max-w-[calc(100vw-1.5rem)] sm:max-w-md">
       <motion.div
         initial={{ y: 20, opacity: 0, scale: 0.92 }}
         animate={{ y: 0, opacity: 1, scale: 1 }}
         exit={{ y: 20, opacity: 0, scale: 0.92 }}
-        className="rounded-[20px] bg-[#2c221c]/95 backdrop-blur-md border border-[#d49b48]/40 shadow-2xl p-2.5 text-[#fdfbf7] flex items-center justify-between gap-3"
+        className="rounded-[20px] bg-[#2c221c]/95 backdrop-blur-md border border-[#d49b48]/40 shadow-2xl p-2.5 sm:p-3 text-[#fdfbf7] flex items-center justify-between gap-3"
       >
         {/* Disc + Title */}
         <div 
           onClick={onScrollToPlayer}
-          className="flex items-center gap-2.5 cursor-pointer hover:opacity-90 transition-opacity min-w-0 pr-1"
+          className="flex items-center gap-2.5 cursor-pointer hover:opacity-90 active:opacity-75 transition-opacity min-w-0 pr-1 select-none"
         >
           {/* Mini Rotating Disc */}
           <div className="relative shrink-0">
             <div 
-              className={`w-9 h-9 rounded-full bg-[#1e1b18] border border-[#d49b48]/70 flex items-center justify-center shadow-inner ${
+              className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1e1b18] border border-[#d49b48]/70 flex items-center justify-center shadow-inner ${
                 isPlaying ? 'animate-spin-slow' : ''
               }`}
             >
@@ -102,7 +102,7 @@ export const FloatingMoodPlayerBar: React.FC<FloatingMoodPlayerBarProps> = ({
           {/* Titles */}
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="text-xs font-bold text-[#f5ecd8] truncate">
+              <span className="text-xs sm:text-sm font-bold text-[#f5ecd8] truncate">
                 {lang === 'vi' ? activeMood.nameVi : activeMood.nameEn}
               </span>
               {remainingTime && (
@@ -118,20 +118,20 @@ export const FloatingMoodPlayerBar: React.FC<FloatingMoodPlayerBarProps> = ({
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-1 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           {/* Mute Toggle */}
           <button
             onClick={handleToggleMute}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-[#e5be7a] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-9 h-9 sm:w-9 sm:h-9 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-[#e5be7a] flex items-center justify-center transition-all cursor-pointer touch-manipulation"
             title={isMuted ? 'Unmute' : 'Mute'}
           >
-            {isMuted ? <VolumeX className="w-3.5 h-3.5 text-red-400" /> : <Volume2 className="w-3.5 h-3.5" />}
+            {isMuted ? <VolumeX className="w-4 h-4 text-red-400" /> : <Volume2 className="w-4 h-4" />}
           </button>
 
           {/* Main Play/Pause Button */}
           <button
             onClick={handleTogglePlay}
-            className="w-8 h-8 rounded-full bg-[#d49b48] hover:bg-[#c28734] text-[#2c221c] flex items-center justify-center shadow-md transition-all active:scale-95 cursor-pointer font-bold"
+            className="w-9 h-9 sm:w-9 sm:h-9 rounded-full bg-[#d49b48] hover:bg-[#c28734] active:scale-95 text-[#2c221c] flex items-center justify-center shadow-md transition-all cursor-pointer font-bold touch-manipulation"
             title={isPlaying ? 'Pause' : 'Play'}
           >
             {isPlaying ? (

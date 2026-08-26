@@ -213,6 +213,7 @@ export class MoodAudioSynthesizer {
   private ctx: AudioContext | null = null;
   private isPlaying: boolean = false;
   private currentPreset: MoodPreset = MOOD_PRESETS[0];
+  private isUnlocked: boolean = false;
 
   // Master Gain & Analyser
   private masterGain: GainNode | null = null;
@@ -245,7 +246,60 @@ export class MoodAudioSynthesizer {
   private onStateChangeCallbacks: Array<() => void> = [];
 
   constructor() {
-    // Lazy init on first user interaction
+    // Setup mobile touch unlock listener
+    this.setupMobileUnlockListeners();
+  }
+
+  // Setup one-time listeners for first user gesture (touch/click) to unlock mobile Web Audio
+  private setupMobileUnlockListeners() {
+    if (typeof window === 'undefined') return;
+
+    const unlock = () => {
+      this.unlockAudioOnUserGesture();
+      window.removeEventListener('touchstart', unlock, true);
+      window.removeEventListener('touchend', unlock, true);
+      window.removeEventListener('click', unlock, true);
+      window.removeEventListener('keydown', unlock, true);
+    };
+
+    window.addEventListener('touchstart', unlock, { capture: true, once: true });
+    window.addEventListener('touchend', unlock, { capture: true, once: true });
+    window.addEventListener('click', unlock, { capture: true, once: true });
+    window.addEventListener('keydown', unlock, { capture: true, once: true });
+
+    // Handle tab visibility change on mobile / tablet
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && this.isPlaying && this.ctx) {
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+    });
+  }
+
+  // Unlock Web Audio pipeline for iOS WebKit & Android Chrome
+  public async unlockAudioOnUserGesture(): Promise<void> {
+    if (this.isUnlocked && this.ctx && this.ctx.state === 'running') return;
+
+    try {
+      this.initAudio();
+      if (this.ctx) {
+        if (this.ctx.state === 'suspended') {
+          await this.ctx.resume();
+        }
+
+        // Play inaudible silent buffer to force hardware audio route open on iOS Safari / iPadOS
+        const silentBuffer = this.ctx.createBuffer(1, 1, 22050);
+        const source = this.ctx.createBufferSource();
+        source.buffer = silentBuffer;
+        source.connect(this.ctx.destination);
+        source.start(0);
+
+        this.isUnlocked = true;
+      }
+    } catch (e) {
+      console.warn('AudioContext unlock notice:', e);
+    }
   }
 
   public subscribe(cb: () => void) {
@@ -262,13 +316,16 @@ export class MoodAudioSynthesizer {
   private initAudio() {
     if (!this.ctx) {
       const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
-      this.ctx = new AudioCtx();
-    }
-    if (this.ctx.state === 'suspended') {
-      this.ctx.resume();
+      this.ctx = new AudioCtx({
+        latencyHint: 'interactive'
+      });
     }
 
-    if (!this.masterGain) {
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+
+    if (!this.masterGain && this.ctx) {
       this.masterGain = this.ctx.createGain();
       this.masterGain.gain.setValueAtTime(0.85, this.ctx.currentTime);
 
@@ -574,9 +631,18 @@ export class MoodAudioSynthesizer {
   }
 
   // Start Playback
-  public play(preset?: MoodPreset) {
+  public async play(preset?: MoodPreset) {
+    await this.unlockAudioOnUserGesture();
     this.initAudio();
     if (!this.ctx) return;
+
+    if (this.ctx.state === 'suspended') {
+      try {
+        await this.ctx.resume();
+      } catch {
+        // ignore
+      }
+    }
 
     if (preset) {
       this.currentPreset = preset;
@@ -608,7 +674,8 @@ export class MoodAudioSynthesizer {
   }
 
   // Switch Mood Preset on the fly
-  public selectMood(preset: MoodPreset) {
+  public async selectMood(preset: MoodPreset) {
+    await this.unlockAudioOnUserGesture();
     this.currentPreset = preset;
     if (this.isPlaying) {
       // Restart melody loop with new tempo and chords
@@ -622,7 +689,7 @@ export class MoodAudioSynthesizer {
         this.playChordStep();
       }, stepDurationMs);
     } else {
-      this.play(preset);
+      await this.play(preset);
     }
     this.notify();
   }
@@ -661,11 +728,11 @@ export class MoodAudioSynthesizer {
   }
 
   // Toggle
-  public toggle() {
+  public async toggle() {
     if (this.isPlaying) {
       this.stop();
     } else {
-      this.play(this.currentPreset);
+      await this.play(this.currentPreset);
     }
   }
 
