@@ -34,7 +34,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, theme = 'golden' }) => {
         <div className={`text-xs sm:text-sm font-medium pt-1 ${
           isTwilight ? 'text-[#94a3b8]' : 'text-[#4a3e35]'
         }`}>
-          {`© 2026-${new Date().getFullYear()} Developed by MrLuke1618. All rights reserved.`}
+          {`© ${new Date().getFullYear() > 2026 ? `2026 - ${new Date().getFullYear()}` : '2026'}. Developed by MrLuke1618. All rights reserved.`}
         </div>
       </div>
     </footer>
