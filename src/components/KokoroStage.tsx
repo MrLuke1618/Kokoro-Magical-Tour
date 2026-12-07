@@ -465,12 +465,14 @@ export const KokoroStage: React.FC<KokoroStageProps> = ({
               </g>
             ))}
             {/* Gift Box on Pedestal */}
-            <g transform="translate(262,150)" className="kokoro-float">
+            <g transform="translate(262,150)">
+              <g className="kokoro-float">
               <rect x="-18" y="-12" width="36" height="26" rx="4" fill="#A78BFA" stroke="#FDE047" strokeWidth="1.6" />
               <line x1="0" y1="-12" x2="0" y2="14" stroke="#FDE047" strokeWidth="3" />
               <line x1="-18" y1="0" x2="18" y2="0" stroke="#FDE047" strokeWidth="3" />
               <circle cx="-4" cy="-15" r="4" fill="none" stroke="#FDE047" strokeWidth="2" />
               <circle cx="4" cy="-15" r="4" fill="none" stroke="#FDE047" strokeWidth="2" />
+              </g>
             </g>
             <rect x="0" y="178" width="360" height="62" fill={isGolden ? '#4C1D95' : '#0F172A'} opacity="0.35" />
           </g>
@@ -486,9 +488,11 @@ export const KokoroStage: React.FC<KokoroStageProps> = ({
               <circle cx="242" cy="72" r="2" fill="#FDE047" opacity="0.7" />
             </g>
             {/* Floating Open Flipbook */}
-            <g transform="translate(268,142)" className="kokoro-float">
+            <g transform="translate(268,142)">
+              <g className="kokoro-float">
               <path d="M-24,-10 Q-12,-14 0,-8 Q12,-14 24,-10 L24,14 Q12,10 0,16 Q-12,10 -24,14 Z" fill="#FFFBEB" stroke="#38BDF8" strokeWidth="1.6" />
               <line x1="0" y1="-8" x2="0" y2="16" stroke="#94A3B8" strokeWidth="1.4" />
+              </g>
             </g>
             <rect x="0" y="180" width="360" height="60" fill={isGolden ? '#1E3A8A' : '#0F172A'} opacity="0.35" />
           </g>
